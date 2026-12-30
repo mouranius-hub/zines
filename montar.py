@@ -100,9 +100,10 @@ def item(z):
 <strong>{e(z['titulo'])}</strong></a>
 <p><span>{e(z['desc'])}</span><button type="button" data-link="{z['slug']}/" data-titulo="{e(z['titulo'])}" aria-label="Copiar link de {e(z['titulo'])}">Copiar link</button></p></li>'''
 
-def fila(zines, minimo=16):
-    """Planos da diagonal. Com poucas zines, as páginas de cada uma completam a fila."""
-    por = 1 if len(zines) >= minimo else -(-minimo // max(1, len(zines)))
+def fila(zines):
+    """Planos da diagonal: uma capa por zine, uma atrás da outra.
+    Enquanto só existe uma zine, as páginas dela ocupam a fila."""
+    por = None if len(zines) == 1 else 1
     return [dict(u=z["slug"] + "/", t=z["titulo"], d=z["desc"], r=round(z["w"] / z["h"], 4), k=round((z["mm"] / 210) ** .5, 3), c=z["minis"][0], i=m)
             for z in zines for m in z["minis"][:por]]
 
