@@ -1,7 +1,7 @@
 """Monta o site a partir dos ZIPs da pasta zines/ (exportados do Zine Simulator)."""
 import html, io, json, posixpath, re, shutil, subprocess, sys, unicodedata, zipfile
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageStat
 
 RAIZ = Path(__file__).parent
 SAIDA = RAIZ / "_site"
@@ -75,7 +75,8 @@ def montar(arq, usados):
     for i, f in enumerate(fotos):
         m = Image.open(f).convert("RGB"); m.thumbnail((900, 900), Image.LANCZOS)
         m.save(pasta / "mini" / f"{i + 1}.webp", quality=80)
-        minis.append(f"{s}/mini/{i + 1}.webp")
+        if i == 0 or max(ImageStat.Stat(m).stddev) > 3:   # página em branco não entra na fila
+            minis.append(f"{s}/mini/{i + 1}.webp")
     tam = info.get("trimSize") or {}
     w, h = Image.open(capa).size
     desc = f"{total} páginas" + (f", {tam['name']}" if tam.get("name") in FORMATOS else "")
