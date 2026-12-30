@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}} · {{autor}}</title>
+{{metas}}<link rel="preload" href="site/fonte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/galeria.css">
+<script type="application/json" id="fila">{{fila}}</script>
+<script src="site/link.js" defer></script>
+<script src="site/galeria.js" defer></script>
+</head>
+<body>
+<header><h1>{{titulo}}</h1><a href="{{autor_link}}">{{autor}}</a></header>
+<div id="fio" aria-hidden="true" hidden><div id="cena"></div></div>
+<p id="nome" aria-hidden="true" hidden><strong></strong><span></span></p>
+<main id="lista"><ul class="mesa {{n}}">
+{{zines}}
+</ul></main>
+<nav id="modo" aria-label="Modo de ver" hidden><button type="button" data-modo="fio">Galeria</button><button type="button" data-modo="lista">Lista</button></nav>
+</body>
+</html>

@@ -1,0 +1,44 @@
+@font-face { font-family: Schibsted; src: url(fonte.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #fafafa; color: #161615; font: 16px/1.4 Schibsted, system-ui, sans-serif; }
+body { min-height: 100svh; display: flex; flex-direction: column; padding: clamp(20px, 3vw, 40px); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid; outline-offset: 6px; }
+header { position: relative; z-index: 3; display: flex; gap: 20px; align-items: baseline; }
+h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
+header a { color: #5b5b58; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+main { flex: 1; display: grid; align-items: center; }
+.mesa { --alto: clamp(230px, 40svh, 400px); list-style: none; padding: clamp(40px, 7vh, 80px) 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: clamp(48px, 8vh, 88px) clamp(36px, 7vw, 110px); }
+.mesa.uma { --alto: min(58svh, 560px, 108vw); }
+li { max-width: 100%; }
+li > a { display: block; text-decoration: none; }
+.livro { display: block; position: relative; height: calc(var(--alto) * var(--k)); aspect-ratio: var(--r); max-width: 100%; perspective: 1600px; margin-bottom: 22px; box-shadow: 0 1px 2px #0003, 0 18px 36px -10px #0005; }
+.livro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.capa { transform-origin: 0 50%; transition: transform .9s cubic-bezier(.2, .7, .2, 1), box-shadow .9s; }
+strong { font-weight: 600; display: block; }
+li p { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: .875rem; color: #5b5b58; }
+li button { font: inherit; color: #161615; background: none; border: 0; padding: 10px 0; margin: -10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; white-space: nowrap; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  li > a:hover .capa { transform: rotateY(-32deg); box-shadow: 24px 4px 40px #0006; }
+}
+
+[hidden] { display: none !important; }
+#fio { position: fixed; inset: 0; overflow: hidden; perspective: 1500px; perspective-origin: 50% 42%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#fio.puxando { cursor: grabbing; }
+#cena { position: absolute; left: 50%; top: 52%; transform-style: preserve-3d; transform: rotateX(-21deg) rotateY(-42deg); }
+.plano { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; }
+.plano img { display: block; width: 100%; height: 100%; object-fit: cover; background: #ddd; opacity: .93; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .4s; -webkit-user-drag: none; }
+.plano.foco { cursor: pointer; }
+.plano.foco img { transform: translateY(-5%); opacity: 1; }
+#nome { position: fixed; z-index: 2; left: clamp(20px, 3vw, 40px); top: clamp(76px, 13vh, 130px); pointer-events: none; font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.05; letter-spacing: -.025em; max-width: 12em; text-wrap: balance; }
+#nome strong { font-weight: 600; }
+#nome span { display: block; font-size: 1rem; letter-spacing: 0; line-height: 1.4; margin-top: .75rem; color: #5b5b58; }
+#modo { position: fixed; z-index: 3; bottom: clamp(18px, 3vh, 32px); left: 50%; translate: -50%; display: flex; background: #161615; border-radius: 99px; padding: 4px; }
+#modo button { font: inherit; font-size: .9375rem; font-weight: 500; color: #fff; background: none; border: 0; border-radius: 99px; padding: 10px 20px; cursor: pointer; }
+#modo [aria-pressed=true] { background: #fff; color: #161615; }
+#modo button:focus-visible { outline-offset: -5px; }
+#modo [aria-pressed=true]:focus-visible { outline-color: #161615; }
+#lista { padding-bottom: 80px; }
+.saindo > :not(#fio):not(#abrindo) { opacity: 0; transition: opacity .35s; }
+.saindo #cena { opacity: 0; transition: opacity .5s; }
+#abrindo { position: fixed; z-index: 5; object-fit: cover; transform-origin: 0 0; box-shadow: 0 18px 50px #0004; }
