@@ -44,10 +44,12 @@ def montar(arq, usados):
         raise ValueError("não achei zine.json; exporte pela aba Web do Zine Simulator")
     base = base[:-len("zine.json")]
     info = json.loads(z.read(base + "zine.json"))
+    # "Título - Subtítulo.zip"; sem subtítulo, vale o título escrito no Zine Simulator
+    nome, _, sub = (x.strip() for x in unicodedata.normalize("NFC", arq.stem).partition(" - "))
     titulo = (info.get("title") or "").strip()
-    if titulo.lower() in ("", "untitled"):
-        titulo = arq.stem
-    s = slug(arq.stem)
+    if sub or titulo.lower() in ("", "untitled"):
+        titulo = nome
+    s = slug(nome)
     if s in usados or s == "site":
         raise ValueError(f"já existe uma zine com o endereço /{s}/; renomeie o ZIP")
     pasta = SAIDA / s
@@ -77,6 +79,7 @@ def montar(arq, usados):
     tam = info.get("trimSize") or {}
     w, h = Image.open(capa).size
     desc = f"{total} páginas" + (f", {tam['name']}" if tam.get("name") in FORMATOS else "")
+    desc = sub or desc
     p = pasta / "index.html"
     t = p.read_text("utf-8")
     t = t.replace('<html lang="en">', '<html lang="pt-BR">', 1)
@@ -84,7 +87,7 @@ def montar(arq, usados):
     for a, b in {"Previous spread": "Páginas anteriores", "Next spread": "Próximas páginas", ">Loading…<": ">Carregando…<",
                  ">Retry<": ">Tentar de novo<", "Page navigation": "Navegação", "Zine reader": "Zine"}.items():
         t = t.replace(a, b)
-    topo = ('<header class="z-topo"><a href="../">' + e(CFG["titulo"]) + f'</a><h1>{e(titulo)}</h1>'
+    topo = ('<header class="z-topo"><a href="../">' + e(CFG["titulo"]) + f'</a><h1>{e(titulo)}' + (f' <span>{e(sub)}</span>' if sub else "") + '</h1>'
             '<button type="button" data-link="">Compartilhar</button></header>')
     t = t.replace("</head>", metas(titulo, desc, f"{URL}/{s}/", f"{URL}/{s}/cartao.jpg")
                   + '<link rel="stylesheet" href="../site/leitor.css">\n<script src="../site/link.js" defer></script>\n</head>', 1)

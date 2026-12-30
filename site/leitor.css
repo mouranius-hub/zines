@@ -6,3 +6,4 @@
 .z-topo button { all: unset; justify-self: end; font: inherit; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 .z-topo button:focus-visible { outline: 2px solid; outline-offset: 4px; }
 main { box-sizing: border-box; padding-top: 52px; }
+.z-topo h1 span { display: block; font-weight: 400; font-size: .8125rem; opacity: .7; }
