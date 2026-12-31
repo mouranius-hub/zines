@@ -42,3 +42,12 @@ li button { font: inherit; color: #161615; background: none; border: 0; padding:
 .saindo > :not(#fio):not(#abrindo) { opacity: 0; transition: opacity .35s; }
 .saindo #cena { opacity: 0; transition: opacity .5s; }
 #abrindo { position: fixed; z-index: 5; object-fit: cover; transform-origin: 0 0; box-shadow: 0 18px 50px #0004; }
+#credito { align-self: flex-end; font-size: .75rem; color: #6b6b67; }
+#credito a { text-underline-offset: .25em; text-decoration-thickness: 1px; }
+#fio:not([hidden]) ~ #credito { position: fixed; z-index: 3; right: clamp(20px, 3vw, 40px); bottom: clamp(18px, 3vh, 32px); }
+@media (max-width: 900px) {
+  #modo { bottom: 48px; }
+  #lista { padding-bottom: 40px; }
+  #credito { align-self: center; text-align: center; margin-bottom: 90px; }
+  #fio:not([hidden]) ~ #credito { left: 0; right: 0; bottom: 16px; margin: 0; }
+}
